@@ -1,55 +1,128 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Phase I Constitution
+<!-- In-Memory Python Todo CLI Application -->
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Mandatory Development Workflow
+All work MUST follow this order:
+1. Write specification (Spec-Kit Plus)
+2. Generate implementation plan
+3. Break plan into tasks
+4. Implement using Claude Code only
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Rationale: Spec-driven development ensures alignment, traceability, and quality through explicit checkpoints.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Strict Scope
+**Included:**
+- In-memory task storage
+- Python CLI application
+- Single user interaction
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+**Excluded:**
+- Databases, files, APIs
+- Web/UI frameworks
+- External libraries
+- Persistence or authentication
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+Rationale: Phase I focuses on clean Python logic only; constraints prevent scope creep.
 
-### [PRINCIPLE_6_NAME]
+### III. Required Features
+All five features are mandatory:
+1. Add task (title, description)
+2. View all tasks with status
+3. Update task by ID
+4. Delete task by ID
+5. Mark task complete / incomplete
 
+Rationale: Feature completeness ensures a functional, usable CLI application.
 
-[PRINCIPLE__DESCRIPTION]
+### IV. Architecture Rules
+- `models/`: data structures only
+- `services/`: all business logic
+- `main.py`: CLI loop only
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+**No business logic in `main.py`.**
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+Rationale: Separation of concerns enables testing, maintainability, and clarity.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### V. Coding Standards
+- Python 3.13+
+- Full type hints
+- Small, single-purpose functions
+- Clean, readable, beginner-friendly code
+- Standard library only
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Rationale: Consistency and simplicity reduce cognitive load and errors.
 
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+### VI. CLI Rules
+**Allowed commands:**
+- `add <title> <description?>`
+- `update <id> <title> <description?>`
+- `delete <id>`
+- `complete <id>`
+- `view`
+- `exit`
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+**Constraints:**
+- Use only `input()` and `print()`
+- Clear error messages for invalid input
+- No external CLI libraries
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Rationale: Minimal dependencies ensure portability and simplicity.
+
+### VII. Spec-Kit Compliance
+- Specs in `/specs` are the source of truth
+- Specs override this constitution if conflicts exist
+- Code must map 1-to-1 with Phase I specs
+- Spec history must be preserved
+
+Rationale: Specs drive implementation; history enables audit and rollback.
+
+### VIII. Reusable Intelligence
+Create and reuse intelligence using:
+- Claude Code Subagents
+- Agent Skills
+
+Reusable logic includes:
+- Task validation
+- ID handling
+- CLI parsing
+- Error handling
+
+Rationale: Reusable patterns reduce duplication and improve consistency.
+
+### IX. Cloud-Native Blueprints
+- Agent Skills may define **conceptual cloud-native blueprints**
+- No cloud services may be implemented
+- Blueprints must not expand Phase I scope
+
+Rationale: Future phases may implement cloud patterns; Phase I remains focused.
+
+## Additional Constraints
+
+### Project Structure
+```
+/src
+  /models
+    task.py
+  /services
+    task_service.py
+  main.py
+/specs
+/specs-history
+README.md
+CLAUDE.md
+CONSTITUTION.md
+```
+
+### Governance
+- Ask permission before adding new files
+- One responsibility per file
+- No future-phase assumptions
+- No unused abstractions
+
+**This document is the single source of truth for Phase I.**
+
+All PRs/reviews MUST verify compliance with these principles.
+
+**Version**: 1.1.0 | **Ratified**: 2025-12-24 | **Last Amended**: 2025-12-24
